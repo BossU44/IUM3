@@ -13,3 +13,9 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
+
+# Lab 5: artefakty generowane w kontenerze
+models/*.joblib
+results/*
+!results/.gitkeep
+!models/.gitkeep

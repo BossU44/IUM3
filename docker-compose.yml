@@ -1,0 +1,22 @@
+services:
+  train:
+    build: .                      # budowana z Dockerfile z zadania 1
+    env_file: .env.train          # osobna konfiguracja usługi treningowej
+    # trening -> ewaluacja -> chwila oczekiwania, żeby kontener był widoczny
+    # w sieci i w docker stats
+    command: ["sh", "-c", "python train.py && python evaluate.py && echo 'train: koniec pipeline, czekam 45 s' && sleep 45"]
+    volumes:
+      - ./models:/app/models      # wytrenowany model zostaje na hoście
+      - ./data:/app/data:ro       # dane tylko do odczytu
+      - ./results:/app/results    # wyniki ewaluacji
+    mem_limit: 512m               # limit pamięci
+    cpus: 1.0                     # limit CPU
+
+  visualize:
+    build: ./visualize
+    ports:
+      - "8080:8080"               # dostęp z przeglądarki
+    volumes:
+      - ./results:/srv/results:ro
+    depends_on:
+      - train                     # startuje po usłudze train

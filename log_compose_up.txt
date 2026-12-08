@@ -1,0 +1,151 @@
+ Image ium3-visualize Building 
+ Image ium3-train Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 897B done
+#1 DONE 0.0s
+
+#2 [visualize internal] load build definition from Dockerfile
+#2 transferring dockerfile: 111B done
+#2 DONE 0.0s
+
+#3 [train internal] load build definition from Dockerfile
+#3 transferring dockerfile: 479B done
+#3 DONE 0.0s
+
+#4 [visualize internal] load metadata for docker.io/library/python:3.11-slim
+#4 ...
+
+#5 [auth] library/python:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#4 [train internal] load metadata for docker.io/library/python:3.11-slim
+#4 DONE 0.7s
+
+#6 [train internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.1s
+
+#7 [visualize internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.1s
+
+#8 [train internal] load build context
+#8 transferring context: 160B done
+#8 DONE 0.0s
+
+#9 [train 1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#9 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#9 CACHED
+
+#10 [train 2/5] WORKDIR /app
+#10 CACHED
+
+#11 [train 3/5] COPY requirements.txt .
+#11 CACHED
+
+#12 [train 4/5] RUN pip install --no-cache-dir uv &&     uv pip install --system --no-cache -r requirements.txt
+#12 CACHED
+
+#13 [train 5/5] COPY data_prep.py train.py evaluate.py .env.example ./
+#13 CACHED
+
+#14 [visualize internal] load build context
+#14 transferring context: 728B done
+#14 DONE 0.0s
+
+#15 [visualize 2/3] WORKDIR /srv
+#15 DONE 0.1s
+
+#16 [train] exporting to image
+#16 exporting layers 0.0s done
+#16 exporting manifest sha256:7bf6ce77ae610867c0e7d48a3e9043765f875493be0e1f568738347abcbba214 0.0s done
+#16 exporting config sha256:e646a0c9b9574a19c6eb3bde5efcdddf086f014af1c067d75beab51f20e2ec4c
+#16 exporting config sha256:e646a0c9b9574a19c6eb3bde5efcdddf086f014af1c067d75beab51f20e2ec4c 0.0s done
+#16 exporting attestation manifest sha256:3e14ccbab46b170ddb94162d0adc6002b76b77c8eb0ce792e786098be2aba6e5 0.0s done
+#16 exporting manifest list sha256:ba5b5e93726cb5070408d9253d982e669fa5d23a05909bfba6749044518e6d14 0.0s done
+#16 naming to docker.io/library/ium3-train:latest done
+#16 unpacking to docker.io/library/ium3-train:latest done
+#16 DONE 0.2s
+
+#17 [visualize 3/3] COPY start.sh .
+#17 DONE 0.1s
+
+#18 [visualize] exporting to image
+#18 exporting layers 0.1s done
+#18 exporting manifest sha256:d2c5bb548c94b09929f07a00639cc856f41a2a01bc20ffc77da68e71e71ee284 0.0s done
+#18 exporting config sha256:99f8981867676c58bd845227479a9ee307d0deacf0db73c57a9739aeced71882 0.0s done
+#18 exporting attestation manifest sha256:ef25028854d32a47e443bbc57f5cae1d789510614fe36a8f6fc537c14f96246d 0.0s done
+#18 exporting manifest list sha256:a2a34d35ef84e2de24c9b6bf4de3bce483b9499fe8477933995c37e35723131e done
+#18 naming to docker.io/library/ium3-visualize:latest done
+#18 unpacking to docker.io/library/ium3-visualize:latest 0.0s done
+#18 DONE 0.3s
+
+#19 [train] resolving provenance for metadata file
+#19 DONE 0.0s
+
+#20 [visualize] resolving provenance for metadata file
+#20 DONE 0.0s
+ Image ium3-train Built 
+ Image ium3-visualize Built 
+ Network ium3_default Creating 
+ Network ium3_default Creating 
+ Network ium3_default Created 
+ Network ium3_default Created 
+ Container ium3-train-1 Creating 
+ Container ium3-train-1 Created 
+ Container ium3-visualize-1 Creating 
+ Container ium3-visualize-1 Created 
+Attaching to train-1, visualize-1
+ Container ium3-train-1 Starting 
+ Container ium3-train-1 Started 
+ Container ium3-visualize-1 Starting 
+visualize-1  | [visualize] start usługi
+visualize-1  | 172.18.0.2      train
+visualize-1  | [visualize] OK: widzę usługę 'train' w sieci compose (adres wyżej)
+visualize-1  | [visualize] czekam na /srv/results/wyniki.txt ...
+ Container ium3-visualize-1 Started 
+train-1      | Dane: treningowe=142, testowe=36, cechy=13
+train-1      | Czas treningu (logistic_regression): 0.0714 s
+train-1      | Model zapisano w: models/model.joblib
+train-1      | WYNIKI EWALUACJI MODELU (zbiór testowy)
+train-1      | =======================================
+train-1      | Accuracy: 0.9722
+train-1      | 
+train-1      | Classification report:
+train-1      |               precision    recall  f1-score   support
+train-1      | 
+train-1      |            0       1.00      1.00      1.00        12
+train-1      |            1       0.93      1.00      0.97        14
+train-1      |            2       1.00      0.90      0.95        10
+train-1      | 
+train-1      |     accuracy                           0.97        36
+train-1      |    macro avg       0.98      0.97      0.97        36
+train-1      | weighted avg       0.97      0.97      0.97        36
+train-1      | 
+train-1      | 
+train-1      | Wyniki zapisano w: results/wyniki.txt
+train-1      | train: koniec pipeline, czekam 45 s
+visualize-1  | [visualize] OK: znaleziono wyniki.txt od usługi train:
+visualize-1  | WYNIKI EWALUACJI MODELU (zbiór testowy)
+visualize-1  | =======================================
+visualize-1  | Accuracy: 0.9722
+visualize-1  | 
+visualize-1  | Classification report:
+visualize-1  |               precision    recall  f1-score   support
+visualize-1  | 
+visualize-1  |            0       1.00      1.00      1.00        12
+visualize-1  |            1       0.93      1.00      0.97        14
+visualize-1  |            2       1.00      0.90      0.95        10
+visualize-1  | 
+visualize-1  |     accuracy                           0.97        36
+visualize-1  |    macro avg       0.98      0.97      0.97        36
+visualize-1  | weighted avg       0.97      0.97      0.97        36
+visualize-1  | 
+visualize-1  | [visualize] serwer HTTP na porcie 8080
+visualize-1  | 172.18.0.1 - - [08/Dec/2026 13:29:26] "GET / HTTP/1.1" 200 -
+visualize-1  | 172.18.0.1 - - [08/Dec/2026 13:29:27] code 404, message File not found
+visualize-1  | 172.18.0.1 - - [08/Dec/2026 13:29:27] "GET /favicon.ico HTTP/1.1" 404 -
+visualize-1  | 172.18.0.1 - - [08/Dec/2026 13:29:45] "GET /wyniki.txt HTTP/1.1" 200 -
+[Ktrain-1 exited with code 0
+visualize-1  | 172.18.0.1 - - [08/Dec/2026 13:35:28] "GET /wyniki.txt HTTP/1.1" 200 -
+[Kvisualize-1 exited with code 137
