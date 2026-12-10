@@ -53,7 +53,7 @@ def test_split_differs_for_different_seed(sample_df):
 def test_split_preserves_class_proportions(sample_df):
     _, _, _, y_test = split_data(sample_df, test_size=0.2, seed=42)
     # 40/30/30 przy 20% testu => 8/6/6 próbek na klasę
-    assert y_test.value_counts().sort_index().tolist() == [9, 6, 6]
+    assert y_test.value_counts().sort_index().tolist() == [8, 6, 6]
 
 
 def test_split_does_not_modify_input(sample_df):
