@@ -1,3 +1,5 @@
+![CI](https://github.com/<user>/<repo>/actions/workflows/ci.yml/badge.svg)
+
 ![CI](https://github.com/bossu44/IUM3/actions/workflows/ci.yml/badge.svg)
 
 # Lab. 3 – Strukturyzacja projektu ML pod kątem integracji (CI)
